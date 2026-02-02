@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guessing Game</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+#gameBox {
+    background-color: white;
+    padding: 25px;
+    width: 400px;
+    margin: auto;
+    border-radius: 6px;
+}
+
+button {
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#output {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="gameBox">
+    <h1>Guessing Game</h1>
+    <p id="demo"></p>
+    <button onclick="
+        var playAgain = true;
+
+        while (playAgain) {
+            var randomNumber = Math.floor(Math.random() * 10) + 1;
+            document.getElementById('demo').innerHTML = randomNumber;
+            console.log(randomNumber);
+
+            var guessCount = 0;
+            var guessedCorrectly = false;
+
+            while (!guessedCorrectly) {
+                var guess = prompt('Guess a number between 1 and 10:');
+
+                if (guess === null) {
+                    guessedCorrectly = true;
+                } else {
+                    guessCount++;
+
+                    if (guess > randomNumber) {
+                        alert('Your guess is too high. Please guess again.');
+                    } else if (guess < randomNumber) {
+                        alert('Your guess is too low. Please guess again.');
+                    } else {
+                        alert(
+                            'Your guess was correct.\n' +
+                            'You made ' + guessCount + ' guesses.'
+                        );
+                        guessedCorrectly = true;
+                    }
+                }
+            }
+
+            playAgain = confirm('Would you like to play again?');
+        }
+    ">
+        Start Game
+    </button>
+
+    <div id="output"></div>
+</div>
+
+</body>
+</html>
